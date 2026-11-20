@@ -13,6 +13,8 @@
         "data/res.partner.csv",
         "data/stock.route.csv",
         "data/product.template.csv",
+        "data/stock.warehouse.xml",
+        "data/stock.route.csv",  # Remove the possibility to buy at DC
         "data/stock.onhand.xml",
         "data/mrp.workcenter.csv",
         "data/mrp.bom.csv",

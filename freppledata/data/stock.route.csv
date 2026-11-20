@@ -1,2 +1,3 @@
-id,name,product_selectable
-mrp_subcontracting.route_resupply_subcontractor_mto,Resupply Subcontractor on Order,TRUE
+"id","sequence","name","company_id","warehouse_ids","product_selectable"
+"mrp_subcontracting.route_resupply_subcontractor_mto","5","Resupply Subcontractor on Order","","YourCompany",TRUE
+"purchase_stock.route_warehouse0_buy","10","Buy","","YourCompany",TRUE
