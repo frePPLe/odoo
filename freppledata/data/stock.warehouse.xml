@@ -28,7 +28,7 @@
             ('route_id.supplier_wh_id', '=', ref('stock.warehouse0')),
             ('picking_type_id.warehouse_id', '=', ref('warehouse_dc_central')),
             ('picking_type_id.code', '=', 'incoming'),
-            ('action', '=', 'pull')]"/>
+            ('action', '=', 'pull_push')]"/>
         <value eval="{'delay': 7}"/>
         </function>
     </data>

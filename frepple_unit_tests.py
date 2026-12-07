@@ -341,7 +341,7 @@ class OdooTest(TransactionTestCase):
 
         self.assertEqual(
             DistributionOrder.objects.all()
-            .filter(reference__contains="DCC/IN/00001", status="confirmed", quantity=4)
+            .filter(reference__contains="DCC/IN/00001", status="approved", quantity=4)
             .count(),
             1,
             "Incorrect quantity of distribution orders DCC/IN/00001",

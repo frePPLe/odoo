@@ -3795,9 +3795,7 @@ class exporter(object):
 
                     # case 1: interwarehouse transfer with a transit move
                     deps = arr.move_orig_ids.filtered(
-                        lambda m: m.location_id.usage == "internal"
-                        and m.location_dest_id.usage == "transit"
-                        and m.state != "cancel"
+                        lambda m: m.state not in ["cancel","done"]
                     )
                     if not deps:
                         continue  # orphan arrival, very likely not an interwarehouse transfer
