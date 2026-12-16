@@ -3565,6 +3565,16 @@ class exporter(object):
                         if loads:
                             operation_json["loads"] = []
                             for r, q in loads.items():
+                                if self.map_workcenters[wo.workcenter_id.id][
+                                    "time_efficiency"
+                                ]:
+                                    # Remove the effect of workcenter efficiency (because frepple will reapply it)
+                                    q *= (
+                                        self.map_workcenters[wo.workcenter_id.id][
+                                            "time_efficiency"
+                                        ]
+                                        / 100.0
+                                    )
                                 operation_json["loads"].append(
                                     {
                                         "quantity_fixed": q,
@@ -3604,6 +3614,18 @@ class exporter(object):
                                         time_left -= round(
                                             (now - tm.date_start).total_seconds() / 60
                                         )
+
+                            if self.map_workcenters[wo.workcenter_id.id][
+                                "time_efficiency"
+                            ]:
+                                # Remove the effect of workcenter efficiency (because frepple will reapply it)
+                                time_left *= (
+                                    self.map_workcenters[wo.workcenter_id.id][
+                                        "time_efficiency"
+                                    ]
+                                    / 100.0
+                                )
+
                             suboperation_json = {
                                 "operation": {
                                     "name": "%s - %s" % (suboperation, wo.id),
