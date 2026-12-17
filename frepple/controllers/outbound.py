@@ -2883,6 +2883,13 @@ class exporter(object):
                         )
                     if not production or production.state == "cancel":
                         continue
+                    flowplans_dict = {
+                        "quantity": qty,
+                        "date": end,
+                        "item": {"name": item["name"]},
+                    }
+                    if self.version[0] < 10:
+                        flowplans_dict["status"] = "confirmed"
                     poline = {
                         "ordertype": "MO",
                         "reference": po_line_reference,
@@ -2898,14 +2905,7 @@ class exporter(object):
                             "location": {"name": location},
                             "priority": 0,
                         },
-                        "flowplans": [
-                            {
-                                "status": "confirmed",
-                                "quantity": qty,
-                                "date": end,
-                                "item": {"name": item["name"]},
-                            }
-                        ],
+                        "flowplans": [flowplans_dict],
                     }
                     if mv == i.move_ids[0]:
                         # On the first move we add the subcontractor resupply materials
@@ -2927,15 +2927,16 @@ class exporter(object):
                                 # Direct stock consumption
                                 demand = component_move.product_uom_qty
                                 reserved = component_move.availability
+
                                 if demand > reserved:
-                                    poline["flowplans"].append(
-                                        {
-                                            "status": "confirmed",
-                                            "quantity": reserved - demand,
-                                            "date": self.formatDateTime(current.date),
-                                            "item": {"name": consumed_item["name"]},
-                                        }
-                                    )
+                                    flowplans_dict = {
+                                        "quantity": reserved - demand,
+                                        "date": self.formatDateTime(current.date),
+                                        "item": {"name": consumed_item["name"]},
+                                    }
+                                    if self.version[0] < 10:
+                                        flowplans_dict["status"] = "confirmed"
+                                    poline["flowplans"].append(flowplans_dict)
                             else:
                                 for out_move in outbound_moves:
                                     current = out_move
@@ -2958,16 +2959,14 @@ class exporter(object):
                                         - current.quantity
                                     )
                                     if remaining_consumption > 0:
-                                        poline["flowplans"].append(
-                                            {
-                                                "status": "confirmed",
-                                                "quantity": -remaining_consumption,
-                                                "date": self.formatDateTime(
-                                                    current.date
-                                                ),
-                                                "item": {"name": consumed_item["name"]},
-                                            }
-                                        )
+                                        flowplans_dict = {
+                                            "quantity": -remaining_consumption,
+                                            "date": self.formatDateTime(current.date),
+                                            "item": {"name": consumed_item["name"]},
+                                        }
+                                        if self.version[0] < 10:
+                                            flowplans_dict["status"] = "confirmed"
+                                        poline["flowplans"].append(flowplans_dict)
                 if batch:
                     poline["batch"] = batch
                 yield f"{json.dumps(poline)},\n"
