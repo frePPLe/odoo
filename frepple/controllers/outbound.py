@@ -2969,7 +2969,7 @@ class exporter(object):
                             "<location name=%s/>"
                             "</operation>\n"
                             "<flowplans>\n"
-                            '<flowplan quantity="%s" date="%s"><item name=%s/></flowplan>\n'
+                            '<flowplan%s quantity="%s" date="%s"><item name=%s/></flowplan>\n'
                         ) % (
                             # Operationplan fields
                             quoteattr(f"{po_line_reference}"),
@@ -2983,6 +2983,11 @@ class exporter(object):
                             quoteattr(item["name"]),
                             quoteattr(location),
                             # Flowplan fields
+                            (
+                                ' status="confirmed"'
+                                if len(self.version) > 0 and self.version[0] < 10
+                                else ""
+                            ),
                             qty,
                             end or start,
                             quoteattr(item["name"]),
@@ -3009,7 +3014,13 @@ class exporter(object):
                                     demand = component_move.product_uom_qty
                                     reserved = component_move.availability
                                     if demand > reserved:
-                                        yield '<flowplan quantity="%s" date="%s"><item name=%s/></flowplan>' % (
+                                        yield '<flowplan%s quantity="%s" date="%s"><item name=%s/></flowplan>' % (
+                                            (
+                                                ' status="confirmed"'
+                                                if len(self.version) > 0
+                                                and self.version[0] < 10
+                                                else ""
+                                            ),
                                             reserved - demand,
                                             self.formatDateTime(component_move.date),
                                             quoteattr(consumed_item["name"]),
@@ -3024,7 +3035,13 @@ class exporter(object):
                                             )
                                         )
                                         if remaining_consumption > 0:
-                                            yield '<flowplan quantity="%s" date="%s"><item name=%s/></flowplan>' % (
+                                            yield '<flowplan%s quantity="%s" date="%s"><item name=%s/></flowplan>' % (
+                                                (
+                                                    ' status="confirmed"'
+                                                    if len(self.version) > 0
+                                                    and self.version[0] < 10
+                                                    else ""
+                                                ),
                                                 -remaining_consumption,
                                                 self.formatDateTime(out_move.date),
                                                 quoteattr(consumed_item["name"]),
