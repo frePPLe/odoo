@@ -1,5 +1,8 @@
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
+This v20 branch is the official branch for the Frepple-Odoo connectors.
+All other branches for the V20 of Odoo are forks of this branch.
+
 Are you still using spreadsheets next to Odoo ?
 Frepple is bringing forecasting, inventory planning and production planning capabilities to Odoo.
 
